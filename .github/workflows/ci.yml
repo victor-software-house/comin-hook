@@ -61,7 +61,7 @@ jobs:
           fetch-depth: ${{ github.event_name == 'merge_group' && '0' || '1' }}
       - name: Decide whether to build
         id: scope
-        uses: victor-software-house/actions/build-scope@e9cf7ef0da4f4a9a7a6f978f5dd54be0d0d539bc # main, 2026-11-26
+        uses: victor-software-house/actions/build-scope@1c7fb4ca1e0acfffa1af42cf289e7ccb74588bff # main, 2026-11-26
         with:
           go: true
 
@@ -96,11 +96,11 @@ jobs:
           persist-credentials: false
       - name: Install locked tools
         timeout-minutes: 5
-        uses: victor-software-house/actions/mise@e9cf7ef0da4f4a9a7a6f978f5dd54be0d0d539bc # main, 2026-11-26
+        uses: victor-software-house/actions/mise@1c7fb4ca1e0acfffa1af42cf289e7ccb74588bff # main, 2026-11-26
         with:
           mirror-url: ${{ secrets.RELEASE_MIRROR_URL }}
           mirror-key: ${{ secrets.RELEASE_MIRROR_CI_KEY }}
-          version: 2026.11.12
+          version: 2026.11.15
           # Only a run on the default branch writes the tools cache, as with
           # the build caches below.
           # A pull request or a merge group adds no entry of its own.
@@ -194,11 +194,11 @@ jobs:
       # mise installs each task's tools as the task runs.
       - name: Install mise
         timeout-minutes: 5
-        uses: victor-software-house/actions/mise@e9cf7ef0da4f4a9a7a6f978f5dd54be0d0d539bc # main, 2026-11-26
+        uses: victor-software-house/actions/mise@1c7fb4ca1e0acfffa1af42cf289e7ccb74588bff # main, 2026-11-26
         with:
           mirror-url: ${{ secrets.RELEASE_MIRROR_URL }}
           mirror-key: ${{ secrets.RELEASE_MIRROR_CI_KEY }}
-          version: 2026.11.12
+          version: 2026.11.15
           install: "false"
           # Only a run on the default branch writes the tools cache, as in the
           # build.
@@ -227,7 +227,7 @@ jobs:
       actions: write
     steps:
       - name: Delete the superseded entries
-        uses: victor-software-house/actions/prune-caches@e9cf7ef0da4f4a9a7a6f978f5dd54be0d0d539bc # main, 2026-11-26
+        uses: victor-software-house/actions/prune-caches@1c7fb4ca1e0acfffa1af42cf289e7ccb74588bff # main, 2026-11-26
         with:
           prefixes: go-
 
@@ -245,7 +245,7 @@ jobs:
     permissions:
       actions: read
     steps:
-      - uses: victor-software-house/actions/verify-jobs@e9cf7ef0da4f4a9a7a6f978f5dd54be0d0d539bc # main, 2026-11-26
+      - uses: victor-software-house/actions/verify-jobs@1c7fb4ca1e0acfffa1af42cf289e7ccb74588bff # main, 2026-11-26
         with:
           needs: ${{ toJSON(needs) }}
           jobs: "build checks"
